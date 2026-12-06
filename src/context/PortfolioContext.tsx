@@ -92,9 +92,14 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         profile: {
           ...defaultState.profile,
           ...parsed.profile,
+          portraitUrl: parsed.profile?.portraitUrl?.startsWith('data:')
+            ? parsed.profile.portraitUrl
+            : defaultState.profile.portraitUrl,
           aboutPortraitUrl: !aboutPortraitMigrationDone
             ? defaultState.profile.aboutPortraitUrl
-            : (parsed.profile?.aboutPortraitUrl ?? defaultState.profile.aboutPortraitUrl),
+            : parsed.profile?.aboutPortraitUrl?.startsWith('data:')
+              ? parsed.profile.aboutPortraitUrl
+              : defaultState.profile.aboutPortraitUrl,
           education: shouldMigrateEducation
             ? defaultState.profile.education
             : {
@@ -196,6 +201,13 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
                 return {
                   ...proj,
                   repoUrl: proj.repoUrl.replace('github.com/tyafitria', 'github.com/tya-lucu'),
+                };
+              }
+              const defaultProj = defaultState.projects.find((d) => d.slug === proj.slug);
+              if (defaultProj && !proj.thumbnail?.startsWith('data:')) {
+                return {
+                  ...proj,
+                  thumbnail: defaultProj.thumbnail,
                 };
               }
               return proj;

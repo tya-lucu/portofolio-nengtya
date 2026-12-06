@@ -1,3 +1,5 @@
+import { bundledAssets } from '@/src/utils/assetUrl';
+
 export type ProjectCategory = 'Semua' | 'Web App' | 'Full-Stack' | 'UI/UX';
 
 export interface ProjectItem {
@@ -33,7 +35,7 @@ export const projectsConfig: ProjectItem[] = [
     year: '2026',
     role: 'UI/UX & Frontend Developer',
     duration: '6 Minggu',
-    thumbnail: '/src/assets/images/regenerated_image_1796572128630.png',
+    thumbnail: bundledAssets.notecalendarImg,
     tagline: 'Aplikasi pengelolaan catatan dan jadwal terpadu',
     shortDescription:
       'Aplikasi web produktivitas untuk mencatat materi kuliah, menyusun jadwal harian, dan menandai prioritas tugas dalam tampilan kalender yang tenang.',
@@ -69,7 +71,7 @@ export const projectsConfig: ProjectItem[] = [
     year: '2025',
     role: 'Full-Stack Developer',
     duration: '8 Minggu',
-    thumbnail: '/src/assets/images/project_skincare_1796567920717.jpg',
+    thumbnail: bundledAssets.skincareImg,
     tagline: 'Aplikasi manajemen rutinitas dan inventaris skincare',
     shortDescription:
       'Platform personal untuk menjadwalkan rutinitas perawatan kulit pagi dan malam, memantau tanggal kedaluwarsa, serta mencatat kecocokan kandungan aktif.',
@@ -192,7 +194,7 @@ export const projectsConfig: ProjectItem[] = [
     year: '2026',
     role: 'Full-Stack & UI Designer',
     duration: '8 Minggu',
-    thumbnail: '/src/assets/images/regenerated_image_1796570420657.png',
+    thumbnail: bundledAssets.healthcareImg,
     tagline: 'Website booking layanan kesehatan dan janji temu dokter',
     shortDescription:
       'Sistem pemesanan layanan klinik yang memudahkan pasien memilih poli spesialisasi, melihat slot waktu praktik dokter, dan menerima tiket antrean digital.',

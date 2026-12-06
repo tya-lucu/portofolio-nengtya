@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '@/src/context/PortfolioContext';
 import { ResilientImage } from '@/src/components/ResilientImage';
+import { resolveAssetUrl } from '@/src/utils/assetUrl';
 
 export function ProjectCaseStudyPage() {
   const { data } = usePortfolio();
@@ -159,7 +160,7 @@ export function ProjectCaseStudyPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             {project.paperUrl && (
               <a
-                href={project.paperUrl}
+                href={resolveAssetUrl(project.paperUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#F8C8DC] bg-[#FCE4EC]/60 px-4 py-2 text-xs font-semibold text-[#34445C] hover:bg-[#FCE4EC] dark:border-[#F8C8DC]/30 dark:bg-slate-900 dark:text-[#F8C8DC]"

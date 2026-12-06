@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Award, Briefcase, ExternalLink, FileText, GraduationCap, Users } from 'lucide-react';
 import { TimelineEntryType } from '@/src/config/experienceConfig';
 import { usePortfolio } from '@/src/context/PortfolioContext';
+import { resolveAssetUrl } from '@/src/utils/assetUrl';
 
 type TimelineFilter = 'all' | TimelineEntryType;
 
@@ -140,7 +141,7 @@ export function ExperienceSection() {
                     <div className="mt-4 flex flex-wrap items-center gap-2.5">
                       {entry.certificateUrl && (
                         <a
-                          href={entry.certificateUrl}
+                          href={resolveAssetUrl(entry.certificateUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-full border border-[#F8C8DC] bg-[#FCE4EC]/60 px-3.5 py-1.5 text-xs font-semibold text-[#34445C] transition-colors hover:bg-[#FCE4EC] dark:border-[#F8C8DC]/30 dark:bg-slate-900 dark:text-[#F8C8DC] dark:hover:bg-slate-800"

@@ -5,6 +5,8 @@
  * navigasi, dan isi CV mudah diperbarui di satu tempat tanpa mengubah kode UI.
  */
 
+import { bundledAssets } from '@/src/utils/assetUrl';
+
 export interface SocialLink {
   id: 'instagram' | 'github' | 'email';
   label: string;
@@ -47,9 +49,9 @@ export const profileConfig = {
   ],
   heroIntro:
     'Mahasiswa Informatika yang memadukan logika rekayasa perangkat lunak dengan kepekaan desain visual pastel yang bersih, intuitif, dan human-centered.',
-  portraitUrl: '/src/assets/images/tya_profile_portrait_1796567920629.jpg',
+  portraitUrl: bundledAssets.tyaProfilePortrait,
   portraitAlt: 'Foto profil studio Tya, Mahasiswa Informatika dan Creative Enthusiast',
-  aboutPortraitUrl: '/src/assets/images/regenerated_image_1796574335304.jpg',
+  aboutPortraitUrl: bundledAssets.tyaAboutPortrait,
   education: {
     degree: 'Informatika',
     university: 'Universitas Islam Negeri Sultan Maulana Hasanuddin Banten',
