@@ -33,8 +33,8 @@ export const experienceConfig: TimelineEntry[] = [
     title: 'Pengembang Web & Desainer UI/UX Independen',
     institution: 'Portofolio Studi Kasus & Proyek Kolaborasi',
     description:
-      'Merancang dan membangun berbagai aplikasi seperti NoteCalendar, Healthcare Booking, Skincare Management, SPP Kampus (Laravel), dan Cireng - Mobile Sales (UI/UX) dari riset Figma hingga implementasi Laravel & JavaScript.',
-    highlights: ['5+ Aplikasi Web Fungsional', 'End-to-End Figma ke Kode'],
+      'Merancang dan membangun berbagai aplikasi seperti NoteCalendar, Healthcare Booking, SPP Kampus (Laravel), dan Cireng - Mobile Sales (UI/UX) dari riset Figma hingga implementasi Laravel & JavaScript.',
+    highlights: ['4+ Aplikasi Web Fungsional', 'End-to-End Figma ke Kode'],
   },
   {
     id: 'cert-dicoding-frontend-2026',

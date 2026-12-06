@@ -26,6 +26,7 @@ const CERT_MIGRATION_FLAG = 'tya-portfolio-certs-2026-v1';
 const CONTACT_SERANG_MIGRATION_FLAG = 'tya-portfolio-contact-serang-v1';
 const PROFILE_SERANG_MIGRATION_FLAG = 'tya-portfolio-profile-serang-v1';
 const ABOUT_PORTRAIT_MIGRATION_FLAG = 'tya-portfolio-about-portrait-v1';
+const REMOVE_SKINCARE_MIGRATION_FLAG = 'tya-portfolio-remove-skincare-v1';
 
 const defaultState: PortfolioDataState = {
   profile: profileConfig,
@@ -70,6 +71,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         window.localStorage.getItem(PROFILE_SERANG_MIGRATION_FLAG) === '1';
       const aboutPortraitMigrationDone =
         window.localStorage.getItem(ABOUT_PORTRAIT_MIGRATION_FLAG) === '1';
+      const removeSkincareMigrationDone =
+        window.localStorage.getItem(REMOVE_SKINCARE_MIGRATION_FLAG) === '1';
 
       const parsedEducation: Partial<typeof defaultState.profile.education> =
         parsed.profile?.education ?? {};
@@ -82,10 +85,15 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
       const migratedHighlights = (() => {
         if (!expUinMigrationDone) return defaultState.profile.highlights;
         const current = parsed.profile?.highlights ?? defaultState.profile.highlights;
-        if (certMigrationDone) return current;
-        return current.map((item, idx) =>
-          idx === 3 ? defaultState.profile.highlights[3] : item,
-        );
+        return current.map((item, idx) => {
+          if (idx === 0 && !removeSkincareMigrationDone) {
+            return defaultState.profile.highlights[0];
+          }
+          if (idx === 3 && !certMigrationDone) {
+            return defaultState.profile.highlights[3];
+          }
+          return item;
+        });
       })();
 
       return {
@@ -213,6 +221,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
               return proj;
             })
             .filter((proj) => {
+              if (!removeSkincareMigrationDone && proj.slug === 'skincare-management') {
+                return false;
+              }
               if (seenSlugs.has(proj.slug)) return false;
               seenSlugs.add(proj.slug);
               return true;
@@ -237,17 +248,22 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
             (e) => e.id === 'proj-fullstack',
           );
 
-          const baseExp = expUinMigrationDone
+          const baseExp = (expUinMigrationDone
             ? sourceExp
-            : sourceExp
-                .filter((entry) => !removedIds.has(entry.id))
-                .map((entry) => {
-                  if (entry.id === 'edu-s1' && defaultEduS1) return defaultEduS1;
-                  if (entry.id === 'proj-fullstack' && defaultProjFullstack) {
-                    return defaultProjFullstack;
-                  }
-                  return entry;
-                });
+            : sourceExp.filter((entry) => !removedIds.has(entry.id))
+          ).map((entry) => {
+            if (!expUinMigrationDone && entry.id === 'edu-s1' && defaultEduS1) {
+              return defaultEduS1;
+            }
+            if (
+              (!expUinMigrationDone || !removeSkincareMigrationDone) &&
+              entry.id === 'proj-fullstack' &&
+              defaultProjFullstack
+            ) {
+              return defaultProjFullstack;
+            }
+            return entry;
+          });
 
           if (certMigrationDone) return baseExp;
 
@@ -287,6 +303,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     }
     if (!window.localStorage.getItem(ABOUT_PORTRAIT_MIGRATION_FLAG)) {
       window.localStorage.setItem(ABOUT_PORTRAIT_MIGRATION_FLAG, '1');
+    }
+    if (!window.localStorage.getItem(REMOVE_SKINCARE_MIGRATION_FLAG)) {
+      window.localStorage.setItem(REMOVE_SKINCARE_MIGRATION_FLAG, '1');
     }
     if (!hasCustomEdits) return;
     try {

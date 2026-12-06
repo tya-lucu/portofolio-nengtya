@@ -65,42 +65,6 @@ export const projectsConfig: ProjectItem[] = [
     repoUrl: 'https://github.com/tya-lucu/notecalendar',
   },
   {
-    slug: 'skincare-management',
-    title: 'Skincare Management',
-    category: 'Full-Stack',
-    year: '2025',
-    role: 'Full-Stack Developer',
-    duration: '8 Minggu',
-    thumbnail: bundledAssets.skincareImg,
-    tagline: 'Aplikasi manajemen rutinitas dan inventaris skincare',
-    shortDescription:
-      'Platform personal untuk menjadwalkan rutinitas perawatan kulit pagi dan malam, memantau tanggal kedaluwarsa, serta mencatat kecocokan kandungan aktif.',
-    fullDescription:
-      'Skincare Management membantu pengguna menjaga konsistensi perawatan kulit sekaligus menghindari pemakaian produk yang sudah melewati masa Period After Opening (PAO). Dilengkapi jurnal reaksi kulit dan pengingat kombinasi bahan aktif.',
-    challenge:
-      'Pengguna sering lupa kapan produk pertama kali dibuka atau mencampur bahan aktif yang tidak dianjurkan dipakai bersamaan.',
-    solution:
-      'Membangun basis data produk berbasis Laravel dan MySQL dengan kalkulator tanggal buka kemasan otomatis serta peringatan konflik kandungan.',
-    features: [
-      'Penjadwalan rutinitas AM & PM berbasis checklist harian',
-      'Pelacakan masa kedaluwarsa dan Period After Opening (PAO)',
-      'Catatan riwayat kecocokan kulit dan sensitivitas bahan',
-      'Dashboard ringkas kategori produk (Cleanser, Serum, Sunscreen)',
-    ],
-    technologies: ['Laravel', 'PHP', 'MySQL', 'CSS', 'JavaScript'],
-    metrics: 'Mendukung 6 kategori perawatan kulit dan kalkulasi PAO otomatis',
-    demoScreens: {
-      title: 'Pratinjau Rutinitas Harian',
-      subtitle: 'Jadwal perawatan pagi & status stok produk',
-      items: [
-        { label: 'Gentle Gel Cleanser', value: '07:00 WIB', status: 'Selesai' },
-        { label: 'Hydrating Hyaluronic Serum', value: 'Sisa 65%', status: 'Aktif' },
-        { label: 'UV Daily Sunscreen SPF 50', value: 'PAO 8 Bulan', status: 'Aman' },
-      ],
-    },
-    repoUrl: 'https://github.com/tya-lucu/skincare-management',
-  },
-  {
     slug: 'spp-kampus',
     title: 'SPP Kampus',
     category: 'Full-Stack',

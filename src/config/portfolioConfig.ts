@@ -71,9 +71,9 @@ export const profileConfig = {
   ],
   highlights: [
     {
-      value: '5+',
+      value: '4+',
       label: 'Proyek Terpublikasi',
-      detail: 'Aplikasi web produktivitas, kesehatan & retail',
+      detail: 'Aplikasi web produktivitas, kampus, UMKM & kesehatan',
     },
     {
       value: '11',

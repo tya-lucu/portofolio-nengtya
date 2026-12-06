@@ -42,7 +42,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[#7B8494] dark:text-slate-400">
               Kumpulan proyek aplikasi web dan eksplorasi antarmuka yang saya bangun untuk
-              menjawab kebutuhan nyata di bidang produktivitas, gaya hidup, hingga kesehatan.
+              menjawab kebutuhan nyata di bidang produktivitas, pendidikan, UMKM, hingga kesehatan.
             </p>
           </motion.div>
 
